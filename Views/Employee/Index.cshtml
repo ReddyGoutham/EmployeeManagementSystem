@@ -1,0 +1,20 @@
+﻿@model List<EmployeeManagementSystem.Models.Employee>
+
+<h2>Employees</h2>
+<a href="/Employee/Create">Add New Employee</a>
+<table>
+    <tr><th>Name</th><th>Department</th><th>Salary</th><th>Actions</th></tr>
+    @foreach (var emp in Model)
+    {
+        <tr>
+            <td>@emp.Name</td>
+            <td>@emp.Department</td>
+            <td>@emp.Salary</td>
+            <td>
+                <a href="/Employee/Details/@emp.Id">Details</a> |
+                <a href="/Employee/Edit/@emp.Id">Edit</a> |
+                <a href="/Employee/Delete/@emp.Id">Delete</a>
+            </td>
+        </tr>
+    }
+</table>

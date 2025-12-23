@@ -1,23 +1,28 @@
-using System.Diagnostics;
 using EmployeeManagementSystem.Models;
+using EmployeeManagementSystem.Services;
 using Microsoft.AspNetCore.Mvc;
+using System.Diagnostics;
 
 namespace EmployeeManagementSystem.Controllers
 {
     public class HomeController : Controller
     {
         private readonly ILogger<HomeController> _logger;
+        private readonly ApiService _apiService;
 
-        public HomeController(ILogger<HomeController> logger)
+        public HomeController(ILogger<HomeController> logger, ApiService apiService) 
         {
             _logger = logger;
+            _apiService = apiService; 
         }
 
-        public IActionResult Index()
-        {
-            return View();
+        public async Task<IActionResult> Index() 
+        { 
+            string result = await _apiService.GetDataAsync("https://jsonplaceholder.typicode.com/posts/1");
+            ViewBag.ApiResult = result; 
+            return View(); 
         }
-
+        
         public IActionResult Privacy()
         {
             return View();

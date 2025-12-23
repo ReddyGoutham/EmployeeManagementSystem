@@ -1,0 +1,9 @@
+﻿@model EmployeeManagementSystem.Models.Employee
+
+<h2>Create Employee</h2>
+<form asp-action="Create" method="post">
+    <label>Name:</label> <input asp-for="Name" /><br />
+    <label>Department:</label> <input asp-for="Department" /><br />
+    <label>Salary:</label> <input asp-for="Salary" /><br />
+    <button type="submit">Save</button>
+</form>
